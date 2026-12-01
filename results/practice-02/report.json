@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "run_id": "7b1ce8ff-c0c3-477f-820f-f8cdb0e4a619",
+  "date": "2026-12-01 15:08:06",
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "os": "Windows",
+    "os_release": "10",
+    "architecture": "AMD64",
+    "python_version": "3.10.6",
+    "clock_resolution_ns": 100.0
+  },
+  "parameters": {
+    "sizes_bytes": [
+      1024,
+      65536,
+      1048576
+    ],
+    "warmup": 10,
+    "series": 5,
+    "operations_per_series": 100,
+    "context_size_bytes": 64,
+    "include_object_creation": true
+  },
+  "results": [
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 1024,
+      "operation": "seal",
+      "series_mean_ns": [
+        6576.0,
+        3970.0,
+        3934.0,
+        5695.0,
+        3933.0
+      ],
+      "median_ns": 3970.0,
+      "iqr_ns": 1761.0,
+      "throughput_mib_s": 245.98551637279596
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 1024,
+      "operation": "open",
+      "series_mean_ns": [
+        3575.0,
+        3613.0,
+        3560.0,
+        3490.0,
+        3453.0
+      ],
+      "median_ns": 3560.0,
+      "iqr_ns": 85.0,
+      "throughput_mib_s": 274.31530898876406
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 1024,
+      "operation": "seal",
+      "series_mean_ns": [
+        3488.0,
+        3550.0,
+        3496.0,
+        3440.0,
+        3468.0
+      ],
+      "median_ns": 3488.0,
+      "iqr_ns": 28.0,
+      "throughput_mib_s": 279.97778096330273
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 1024,
+      "operation": "open",
+      "series_mean_ns": [
+        3485.0,
+        3403.0,
+        3316.0,
+        3322.0,
+        3411.0
+      ],
+      "median_ns": 3403.0,
+      "iqr_ns": 89.0,
+      "throughput_mib_s": 286.9710549515134
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 1024,
+      "operation": "seal",
+      "series_mean_ns": [
+        4050.0,
+        3991.0,
+        5643.0,
+        4007.0,
+        4013.0
+      ],
+      "median_ns": 4013.0,
+      "iqr_ns": 43.0,
+      "throughput_mib_s": 243.34973835036132
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 1024,
+      "operation": "open",
+      "series_mean_ns": [
+        3876.0,
+        3670.0,
+        3671.0,
+        3662.0,
+        4258.0
+      ],
+      "median_ns": 3671.0,
+      "iqr_ns": 206.0,
+      "throughput_mib_s": 266.02083900844457
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 1024,
+      "operation": "seal",
+      "series_mean_ns": [
+        51093.0,
+        59176.0,
+        48773.0,
+        46422.0,
+        46065.0
+      ],
+      "median_ns": 48773.0,
+      "iqr_ns": 4671.0,
+      "throughput_mib_s": 20.022604719824493
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 1024,
+      "operation": "open",
+      "series_mean_ns": [
+        58783.0,
+        58229.0,
+        59339.0,
+        58757.0,
+        58458.0
+      ],
+      "median_ns": 58757.0,
+      "iqr_ns": 325.0,
+      "throughput_mib_s": 16.620360127303982
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 1024,
+      "operation": "seal",
+      "series_mean_ns": [
+        46268.0,
+        45559.0,
+        45812.0,
+        46100.0,
+        45706.0
+      ],
+      "median_ns": 45812.0,
+      "iqr_ns": 394.0,
+      "throughput_mib_s": 21.316740155417794
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 1024,
+      "operation": "open",
+      "series_mean_ns": [
+        59530.0,
+        59672.0,
+        68979.0,
+        59462.0,
+        89330.0
+      ],
+      "median_ns": 59672.0,
+      "iqr_ns": 9449.0,
+      "throughput_mib_s": 16.36550643517898
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 1024,
+      "operation": "seal",
+      "series_mean_ns": [
+        32450.0,
+        25269.0,
+        26551.0,
+        35274.0,
+        27484.0
+      ],
+      "median_ns": 27484.0,
+      "iqr_ns": 5899.0,
+      "throughput_mib_s": 35.532036821423375
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 1024,
+      "operation": "open",
+      "series_mean_ns": [
+        42035.0,
+        34731.0,
+        40411.0,
+        34521.0,
+        34098.0
+      ],
+      "median_ns": 34731.0,
+      "iqr_ns": 5890.0,
+      "throughput_mib_s": 28.11789179695373
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 65536,
+      "operation": "seal",
+      "series_mean_ns": [
+        16226.0,
+        16657.0,
+        14661.0,
+        14528.0,
+        14481.0
+      ],
+      "median_ns": 14661.0,
+      "iqr_ns": 1698.0,
+      "throughput_mib_s": 4263.0107086829
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 65536,
+      "operation": "open",
+      "series_mean_ns": [
+        16481.0,
+        16114.0,
+        15042.0,
+        22239.0,
+        27018.0
+      ],
+      "median_ns": 16481.0,
+      "iqr_ns": 6125.0,
+      "throughput_mib_s": 3792.2456161640675
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 65536,
+      "operation": "seal",
+      "series_mean_ns": [
+        18467.0,
+        16614.0,
+        312423.0,
+        22845.0,
+        16505.0
+      ],
+      "median_ns": 18467.0,
+      "iqr_ns": 6231.0,
+      "throughput_mib_s": 3384.415443764553
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 65536,
+      "operation": "open",
+      "series_mean_ns": [
+        30505.0,
+        19325.0,
+        18399.0,
+        16694.0,
+        16658.0
+      ],
+      "median_ns": 18399.0,
+      "iqr_ns": 2631.0,
+      "throughput_mib_s": 3396.923745855753
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 65536,
+      "operation": "seal",
+      "series_mean_ns": [
+        39535.0,
+        36506.0,
+        34784.0,
+        34533.0,
+        34005.0
+      ],
+      "median_ns": 34784.0,
+      "iqr_ns": 1973.0,
+      "throughput_mib_s": 1796.803127874885
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 65536,
+      "operation": "open",
+      "series_mean_ns": [
+        36315.0,
+        36079.0,
+        36214.0,
+        35561.0,
+        34854.0
+      ],
+      "median_ns": 36079.0,
+      "iqr_ns": 653.0,
+      "throughput_mib_s": 1732.3096538152388
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 65536,
+      "operation": "seal",
+      "series_mean_ns": [
+        104613.0,
+        86650.0,
+        67887.0,
+        68633.0,
+        67463.0
+      ],
+      "median_ns": 68633.0,
+      "iqr_ns": 18763.0,
+      "throughput_mib_s": 910.6406539128408
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 65536,
+      "operation": "open",
+      "series_mean_ns": [
+        82398.0,
+        82747.0,
+        79482.0,
+        99040.0,
+        82362.0
+      ],
+      "median_ns": 82398.0,
+      "iqr_ns": 385.0,
+      "throughput_mib_s": 758.5135561542755
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 65536,
+      "operation": "seal",
+      "series_mean_ns": [
+        69981.0,
+        72720.0,
+        71709.0,
+        71638.0,
+        69491.0
+      ],
+      "median_ns": 71638.0,
+      "iqr_ns": 1728.0,
+      "throughput_mib_s": 872.4420000558363
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 65536,
+      "operation": "open",
+      "series_mean_ns": [
+        89060.0,
+        84853.0,
+        84703.0,
+        89865.0,
+        83975.0
+      ],
+      "median_ns": 84853.0,
+      "iqr_ns": 4357.0,
+      "throughput_mib_s": 736.5679469199674
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 65536,
+      "operation": "seal",
+      "series_mean_ns": [
+        226767.0,
+        208552.0,
+        209697.0,
+        227973.0,
+        219965.0
+      ],
+      "median_ns": 219965.0,
+      "iqr_ns": 17070.0,
+      "throughput_mib_s": 284.13611256336236
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 65536,
+      "operation": "open",
+      "series_mean_ns": [
+        224733.0,
+        249168.0,
+        233151.0,
+        219332.0,
+        223875.0
+      ],
+      "median_ns": 224733.0,
+      "iqr_ns": 9276.0,
+      "throughput_mib_s": 278.1077990326298
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 1048576,
+      "operation": "seal",
+      "series_mean_ns": [
+        732532.0,
+        782513.0,
+        999917.0,
+        690775.0,
+        744725.0
+      ],
+      "median_ns": 744725.0,
+      "iqr_ns": 49981.0,
+      "throughput_mib_s": 1342.7775353318339
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 1048576,
+      "operation": "open",
+      "series_mean_ns": [
+        1047959.0,
+        730749.0,
+        747630.0,
+        785590.0,
+        901132.0
+      ],
+      "median_ns": 785590.0,
+      "iqr_ns": 153502.0,
+      "throughput_mib_s": 1272.9286268918902
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 1048576,
+      "operation": "seal",
+      "series_mean_ns": [
+        779125.0,
+        812420.0,
+        710709.0,
+        856351.0,
+        710344.0
+      ],
+      "median_ns": 779125.0,
+      "iqr_ns": 101711.0,
+      "throughput_mib_s": 1283.491095780523
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 1048576,
+      "operation": "open",
+      "series_mean_ns": [
+        812816.0,
+        761606.0,
+        774309.0,
+        827126.0,
+        724042.0
+      ],
+      "median_ns": 774309.0,
+      "iqr_ns": 51210.0,
+      "throughput_mib_s": 1291.4740755951436
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 1048576,
+      "operation": "seal",
+      "series_mean_ns": [
+        1026198.0,
+        1009176.0,
+        1032660.0,
+        1005113.0,
+        1012190.0
+      ],
+      "median_ns": 1012190.0,
+      "iqr_ns": 17022.0,
+      "throughput_mib_s": 987.9568065284186
+    },
+    {
+      "backend": "cryptography",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 1048576,
+      "operation": "open",
+      "series_mean_ns": [
+        1073105.0,
+        1053182.0,
+        1068782.0,
+        1073192.0,
+        1130478.0
+      ],
+      "median_ns": 1073105.0,
+      "iqr_ns": 4410.0,
+      "throughput_mib_s": 931.8752591778065
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 1048576,
+      "operation": "seal",
+      "series_mean_ns": [
+        911903.0,
+        907602.0,
+        935752.0,
+        904200.0,
+        931860.0
+      ],
+      "median_ns": 911903.0,
+      "iqr_ns": 24258.0,
+      "throughput_mib_s": 1096.6078628976986
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-128-GCM",
+      "size_bytes": 1048576,
+      "operation": "open",
+      "series_mean_ns": [
+        940431.0,
+        975367.0,
+        850902.0,
+        908122.0,
+        977344.0
+      ],
+      "median_ns": 940431.0,
+      "iqr_ns": 67245.0,
+      "throughput_mib_s": 1063.3422335078278
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 1048576,
+      "operation": "seal",
+      "series_mean_ns": [
+        865713.0,
+        836122.0,
+        887626.0,
+        877019.0,
+        938481.0
+      ],
+      "median_ns": 877019.0,
+      "iqr_ns": 21913.0,
+      "throughput_mib_s": 1140.226152455078
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "AES-256-GCM",
+      "size_bytes": 1048576,
+      "operation": "open",
+      "series_mean_ns": [
+        980947.0,
+        891464.0,
+        944300.0,
+        895191.0,
+        936295.0
+      ],
+      "median_ns": 936295.0,
+      "iqr_ns": 49109.0,
+      "throughput_mib_s": 1068.0394533774077
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 1048576,
+      "operation": "seal",
+      "series_mean_ns": [
+        3573116.0,
+        3655505.0,
+        3654632.0,
+        3527696.0,
+        3501695.0
+      ],
+      "median_ns": 3573116.0,
+      "iqr_ns": 126936.0,
+      "throughput_mib_s": 279.867768076939
+    },
+    {
+      "backend": "pycryptodome",
+      "algorithm": "ChaCha20-Poly1305",
+      "size_bytes": 1048576,
+      "operation": "open",
+      "series_mean_ns": [
+        3648388.0,
+        3634191.0,
+        3620381.0,
+        3596492.0,
+        3618890.0
+      ],
+      "median_ns": 3620381.0,
+      "iqr_ns": 15301.0,
+      "throughput_mib_s": 276.2140227782656
+    }
+  ]
+}
