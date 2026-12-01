@@ -17,6 +17,7 @@ class ProcessKey:
 def create_process_key(limit: int = 1_000_000) -> ProcessKey:
     """Викликайте при запуску, а не при кожному запиті чи читанні примітки."""
     return ProcessKey(uuid4(), token_bytes(32), NonceSequence(limit))
+CURRENT_PROCESS_KEY = create_process_key()
 
 
 # TODO: збережіть один ProcessKey у стані застосунку/його залежностях.
