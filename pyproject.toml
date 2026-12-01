@@ -6,11 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "digital-dean-api"
 version = "0.1.0"
 description = "Навчальний API інформаційної системи Цифровий деканат"
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.115,<1.0",
     "pydantic[email]>=2.8,<3.0",
     "uvicorn[standard]>=0.30,<1.0",
+    "cryptography==48.0.1",
+    "pycryptodome==3.24.0",
 ]
 
 [project.optional-dependencies]
@@ -22,3 +24,5 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+[tool.setuptools.packages.find]
+include = ["app"]  
