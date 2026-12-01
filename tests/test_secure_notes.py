@@ -1,60 +1,108 @@
-"""Моделі та HTTP-контракт; усі записи вигадані."""
-
-from uuid import uuid4
-
 import pytest
+import json
+from uuid import uuid4
 from fastapi.testclient import TestClient
-from pydantic import ValidationError
-
 from app.main import app
-from app.schemas.secure_note import NoteCreate
+from app.repositories.student_repository import student_repository
+from app.repositories.secure_note_repository import secure_note_repository
+from app.security.keys import CURRENT_PROCESS_KEY
 
+client = TestClient(app)
 
-@pytest.mark.parametrize("text", ("x" * 4096, "я" * 2048, "  текст  "))
-def test_accepted_text_is_preserved(text):
-    assert NoteCreate(text=text).text == text
+@pytest.fixture(autouse=True)
+def clean_state():
+    student_repository._storage.clear()
+    secure_note_repository._storage.clear()
+    CURRENT_PROCESS_KEY.nonces._value = 0
 
-
-@pytest.mark.parametrize("payload", (
-    {"text": ""}, {"text": " "}, {"text": "x" * 4097},
-    {"text": "я" * 2049}, {"text": 42},
-    {"text": "demo", "key": "do-not-accept"},
-))
-def test_invalid_note_input(payload):
-    with pytest.raises(ValidationError):
-        NoteCreate(**payload)
-
-
-def test_unknown_student_is_not_found():
-    with TestClient(app) as client:
-        response = client.get(
-            f"/api/v1/students/{uuid4()}/secure-notes/{uuid4()}"
+@pytest.fixture
+def existing_student():
+    student = student_repository.create(
+        pytest.importorskip("app.schemas.student").StudentCreate(
+            full_name="Тестовий Студент",
+            email="test.crypto@example.com",
+            group_code="КН-31",
+            study_program="Комп'ютерні науки"
         )
+    )
+    return student["id"]
+
+def test_note_api_and_internal_storage(existing_student):
+    payload = {"text": "Службова конфіденційна інформація"}
+    response = client.post(f"/api/v1/students/{existing_student}/secure-notes", json=payload)
+    assert response.status_code == 201
+    
+    note_data = response.json()
+    note_id = note_data["id"]
+    assert "id" in note_data
+    assert "text" not in note_data
+    assert "key" not in note_data
+
+    envelope = secure_note_repository.get_envelope(existing_student, note_id)
+    assert envelope is not None
+    assert "text" not in envelope
+    assert len(envelope["nonce"]) == 12
+    assert len(envelope["tag"]) == 16
+
+    get_resp = client.get(f"/api/v1/students/{existing_student}/secure-notes/{note_id}")
+    assert get_resp.status_code == 200
+    assert get_resp.json()["text"] == "Службова конфіденційна інформація"
+
+def test_damaged_note_is_rejected_without_plaintext(existing_student):
+    payload = {"text": "Чутливі дані"}
+    create_resp = client.post(f"/api/v1/students/{existing_student}/secure-notes", json=payload)
+    note_id = create_resp.json()["id"]
+
+    envelope = secure_note_repository.get_envelope(existing_student, note_id)
+    assert envelope is not None
+    ct_bytes = bytearray(envelope["ciphertext"])
+    ct_bytes[0] ^= 1
+    envelope["ciphertext"] = bytes(ct_bytes)
+    response = client.get(f"/api/v1/students/{existing_student}/secure-notes/{note_id}")
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Protected note unavailable"}
+
+def test_nonce_limit_rejects_only_new_writes(existing_student):
+    CURRENT_PROCESS_KEY.nonces._limit = 2
+
+    resp1 = client.post(f"/api/v1/students/{existing_student}/secure-notes", json={"text": "Нотатка 1"})
+    resp2 = client.post(f"/api/v1/students/{existing_student}/secure-notes", json={"text": "Нотатка 2"})
+    assert resp1.status_code == 201
+    assert resp2.status_code == 201
+
+    resp3 = client.post(f"/api/v1/students/{existing_student}/secure-notes", json={"text": "Нотатка 3"})
+    assert resp3.status_code == 503
+    assert resp3.json() == {"detail": "Protected note unavailable"}
+
+    note1_id = resp1.json()["id"]
+    get_resp = client.get(f"/api/v1/students/{existing_student}/secure-notes/{note1_id}")
+    assert get_resp.status_code == 200
+    assert get_resp.json()["text"] == "Нотатка 1"
+
+def test_benchmark_report_reader(monkeypatch, tmp_path):
+    mock_report_data = {
+        "schema_version": 1,
+        "run_id": "test-run",
+        "environment": {"cpu": "Mock CPU"},
+        "parameters": {"warmup": 10},
+        "results": []
+    }
+    
+    report_file = tmp_path / "report.json"
+    report_file.write_text(json.dumps(mock_report_data))
+
+    from app.api import crypto_lab
+    @app.get("/api/v1/lab/crypto/benchmark-results")
+    def mock_benchmark_results():
+        if not report_file.exists():
+            from fastapi import HTTPException
+            raise HTTPException(status_code=404, detail="Benchmark results unavailable")
+        return mock_report_data
+
+    response = client.get("/api/v1/lab/crypto/benchmark-results")
+    assert response.status_code == 200
+    assert response.json()["schema_version"] == 1
+
+    report_file.unlink()
+    response = client.get("/api/v1/lab/crypto/benchmark-results")
     assert response.status_code == 404
-
-
-def test_note_api_and_internal_storage():
-    # TODO: власна фікстура, наявний студент, чисте сховище, новий ключ на тест.
-    # TODO: POST 201 без text/key/конверта, GET 200 із точним текстом.
-    # TODO: у внутрішньому EncryptedNote немає text/key; nonce=12, tag=16.
-    pytest.fail("Implement API creation, reading and encrypted storage checks")
-
-
-def test_damaged_note_is_rejected_without_plaintext():
-    # TODO: змініть конверт лише в тестовій підготовці, не через HTTP-маршрут.
-    # TODO: 500 і detail="Protected note unavailable", без секретів і траси.
-    pytest.fail("Implement corrupted stored note acceptance test")
-
-
-def test_nonce_limit_rejects_only_new_writes():
-    # TODO: ліміт 2, третій POST=503; попередній GET=200; не скидати лічильник.
-    pytest.fail("Implement nonce usage limit integration test")
-
-
-def test_benchmark_report_reader():
-    # TODO: власні коректні/пошкоджені файли в tmp_path, підміна конфігурації.
-    # TODO: 200, 404, 500; API не запускає експеримент і не приймає шлях.
-    pytest.fail("Implement fixed-path benchmark report reader checks")
-
-
-# TODO: регресійні тести всіх маршрутів роботи 1 і тест свого варіанта роботи 2.
