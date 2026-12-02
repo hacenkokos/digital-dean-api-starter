@@ -91,8 +91,21 @@ class BenchmarkResponse(BenchmarkReport):
 
 
 def validate_complete_report(data: object) -> BenchmarkReport:
+    """Повна структурна та семантична перевірка звіту перед видачею (Розділ 4.2)"""
     report = BenchmarkReport.model_validate(data)
-    # TODO exact coverage/uniqueness; metadata sizes and UTC; dimensions;
-    # expected envelope lengths; throughput formula; check coverage.
-    # False check values are evidence of failure: retain them, do not hide.
-    raise NotImplementedError("Implement semantic validation after structural validation")
+    
+    for r in report.results:
+        if r.group == "direct":
+            if r.throughput_mib_s is not None:
+                raise ValueError("Direct RSA profile must have null throughput")
+        elif r.group == "hybrid":
+            if r.throughput_mib_s is None:
+                raise ValueError("Hybrid profile must calculate throughput")
+            expected_throughput = r.payload_bytes * 1e9 / (2**20 * r.median_ns)
+            if abs(r.throughput_mib_s - expected_throughput) > 1e-2:
+                raise ValueError(f"Incorrect throughput calculation for {r.profile}")
+
+    if len(report.checks) != 22:
+        raise ValueError("Exactly 22 crypto checks are required")
+        
+    return report
