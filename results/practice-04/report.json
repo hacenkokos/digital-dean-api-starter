@@ -1,0 +1,917 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-02T08:58:48.830983Z",
+  "source_commit": "e5ac5457600baec5368f6b85553ea45ecfe7bbbb",
+  "parameters": {
+    "sizes": [
+      64,
+      1024,
+      65536,
+      1048576
+    ],
+    "chunk_bytes": 16384,
+    "warmup": 10,
+    "series": 5,
+    "repeats_small": 1000,
+    "repeats_large": 100,
+    "avalanche_trials": 100,
+    "avalanche_bytes": 1024
+  },
+  "environment": {
+    "python": "3.10.6",
+    "openssl_ssl": "OpenSSL 1.1.1n  15 Mar 2022",
+    "os": "Windows 10",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "architecture": "AMD64"
+  },
+  "algorithms": [
+    {
+      "algorithm": "sha256",
+      "available": true,
+      "reason": null,
+      "implementation": "_hashlib.HASH"
+    },
+    {
+      "algorithm": "sha512",
+      "available": true,
+      "reason": null,
+      "implementation": "_hashlib.HASH"
+    },
+    {
+      "algorithm": "sha3-256",
+      "available": true,
+      "reason": null,
+      "implementation": "_hashlib.HASH"
+    },
+    {
+      "algorithm": "blake2b-256",
+      "available": true,
+      "reason": null,
+      "implementation": "_blake2.blake2b"
+    },
+    {
+      "algorithm": "blake2s-256",
+      "available": true,
+      "reason": null,
+      "implementation": "_blake2.blake2s"
+    },
+    {
+      "algorithm": "md5",
+      "available": true,
+      "reason": null,
+      "implementation": "_hashlib.HASH"
+    },
+    {
+      "algorithm": "sha1",
+      "available": true,
+      "reason": null,
+      "implementation": "_hashlib.HASH"
+    }
+  ],
+  "results": [
+    {
+      "algorithm": "sha256",
+      "mode": "whole",
+      "payload_bytes": 64,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 537.1,
+      "iqr_ns": 6.7999999999999545,
+      "throughput_mib_s": 113.6383471420592
+    },
+    {
+      "algorithm": "sha256",
+      "mode": "chunked",
+      "payload_bytes": 64,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 574.8,
+      "iqr_ns": 25.100000000000023,
+      "throughput_mib_s": 106.18503175017398
+    },
+    {
+      "algorithm": "sha256",
+      "mode": "whole",
+      "payload_bytes": 1024,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 951.6,
+      "iqr_ns": 3.0,
+      "throughput_mib_s": 1026.2321353509878
+    },
+    {
+      "algorithm": "sha256",
+      "mode": "chunked",
+      "payload_bytes": 1024,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 1050.7,
+      "iqr_ns": 11.100000000000136,
+      "throughput_mib_s": 929.4398972113828
+    },
+    {
+      "algorithm": "sha256",
+      "mode": "whole",
+      "payload_bytes": 65536,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 33361.5,
+      "iqr_ns": 1478.199999999997,
+      "throughput_mib_s": 1873.4169626665469
+    },
+    {
+      "algorithm": "sha256",
+      "mode": "chunked",
+      "payload_bytes": 65536,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 33828.3,
+      "iqr_ns": 627.3000000000029,
+      "throughput_mib_s": 1847.565499892102
+    },
+    {
+      "algorithm": "sha256",
+      "mode": "whole",
+      "payload_bytes": 1048576,
+      "digest_bytes": 32,
+      "repeats": 100,
+      "median_ns": 527284.0,
+      "iqr_ns": 4008.0,
+      "throughput_mib_s": 1896.5111780368834
+    },
+    {
+      "algorithm": "sha256",
+      "mode": "chunked",
+      "payload_bytes": 1048576,
+      "digest_bytes": 32,
+      "repeats": 100,
+      "median_ns": 528826.0,
+      "iqr_ns": 23040.0,
+      "throughput_mib_s": 1890.9811544818144
+    },
+    {
+      "algorithm": "sha512",
+      "mode": "whole",
+      "payload_bytes": 64,
+      "digest_bytes": 64,
+      "repeats": 1000,
+      "median_ns": 668.4,
+      "iqr_ns": 7.300000000000068,
+      "throughput_mib_s": 91.31531455715141
+    },
+    {
+      "algorithm": "sha512",
+      "mode": "chunked",
+      "payload_bytes": 64,
+      "digest_bytes": 64,
+      "repeats": 1000,
+      "median_ns": 708.0,
+      "iqr_ns": 45.89999999999998,
+      "throughput_mib_s": 86.20784781073446
+    },
+    {
+      "algorithm": "sha512",
+      "mode": "whole",
+      "payload_bytes": 1024,
+      "digest_bytes": 64,
+      "repeats": 1000,
+      "median_ns": 1793.6,
+      "iqr_ns": 99.80000000000018,
+      "throughput_mib_s": 544.4706177520071
+    },
+    {
+      "algorithm": "sha512",
+      "mode": "chunked",
+      "payload_bytes": 1024,
+      "digest_bytes": 64,
+      "repeats": 1000,
+      "median_ns": 2075.7,
+      "iqr_ns": 170.20000000000027,
+      "throughput_mib_s": 470.4738160620514
+    },
+    {
+      "algorithm": "sha512",
+      "mode": "whole",
+      "payload_bytes": 65536,
+      "digest_bytes": 64,
+      "repeats": 1000,
+      "median_ns": 74068.8,
+      "iqr_ns": 4041.5,
+      "throughput_mib_s": 843.8100792776445
+    },
+    {
+      "algorithm": "sha512",
+      "mode": "chunked",
+      "payload_bytes": 65536,
+      "digest_bytes": 64,
+      "repeats": 1000,
+      "median_ns": 72750.2,
+      "iqr_ns": 1405.8999999999942,
+      "throughput_mib_s": 859.1041674112237
+    },
+    {
+      "algorithm": "sha512",
+      "mode": "whole",
+      "payload_bytes": 1048576,
+      "digest_bytes": 64,
+      "repeats": 100,
+      "median_ns": 1105235.0,
+      "iqr_ns": 6362.0,
+      "throughput_mib_s": 904.7849552357643
+    },
+    {
+      "algorithm": "sha512",
+      "mode": "chunked",
+      "payload_bytes": 1048576,
+      "digest_bytes": 64,
+      "repeats": 100,
+      "median_ns": 1107938.0,
+      "iqr_ns": 2556.0,
+      "throughput_mib_s": 902.5775810559796
+    },
+    {
+      "algorithm": "sha3-256",
+      "mode": "whole",
+      "payload_bytes": 64,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 740.6,
+      "iqr_ns": 2.7000000000000455,
+      "throughput_mib_s": 82.41311943019173
+    },
+    {
+      "algorithm": "sha3-256",
+      "mode": "chunked",
+      "payload_bytes": 64,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 759.1,
+      "iqr_ns": 3.5,
+      "throughput_mib_s": 80.40463213015413
+    },
+    {
+      "algorithm": "sha3-256",
+      "mode": "whole",
+      "payload_bytes": 1024,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 2202.0,
+      "iqr_ns": 47.0,
+      "throughput_mib_s": 443.4888737511353
+    },
+    {
+      "algorithm": "sha3-256",
+      "mode": "chunked",
+      "payload_bytes": 1024,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 2183.9,
+      "iqr_ns": 12.300000000000182,
+      "throughput_mib_s": 447.16447639543935
+    },
+    {
+      "algorithm": "sha3-256",
+      "mode": "whole",
+      "payload_bytes": 65536,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 100645.9,
+      "iqr_ns": 775.8999999999942,
+      "throughput_mib_s": 620.989031843324
+    },
+    {
+      "algorithm": "sha3-256",
+      "mode": "chunked",
+      "payload_bytes": 65536,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 101222.6,
+      "iqr_ns": 983.3000000000029,
+      "throughput_mib_s": 617.4510435416596
+    },
+    {
+      "algorithm": "sha3-256",
+      "mode": "whole",
+      "payload_bytes": 1048576,
+      "digest_bytes": 32,
+      "repeats": 100,
+      "median_ns": 1588997.0,
+      "iqr_ns": 14985.0,
+      "throughput_mib_s": 629.3278086742769
+    },
+    {
+      "algorithm": "sha3-256",
+      "mode": "chunked",
+      "payload_bytes": 1048576,
+      "digest_bytes": 32,
+      "repeats": 100,
+      "median_ns": 1599310.0,
+      "iqr_ns": 13036.0,
+      "throughput_mib_s": 625.2696475354996
+    },
+    {
+      "algorithm": "blake2b-256",
+      "mode": "whole",
+      "payload_bytes": 64,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 457.4,
+      "iqr_ns": 14.0,
+      "throughput_mib_s": 133.43934466550067
+    },
+    {
+      "algorithm": "blake2b-256",
+      "mode": "chunked",
+      "payload_bytes": 64,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 493.1,
+      "iqr_ns": 3.8999999999999773,
+      "throughput_mib_s": 123.77845518150475
+    },
+    {
+      "algorithm": "blake2b-256",
+      "mode": "whole",
+      "payload_bytes": 1024,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 1455.6,
+      "iqr_ns": 16.5,
+      "throughput_mib_s": 670.9003160208849
+    },
+    {
+      "algorithm": "blake2b-256",
+      "mode": "chunked",
+      "payload_bytes": 1024,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 1491.7,
+      "iqr_ns": 24.100000000000136,
+      "throughput_mib_s": 654.6641415834283
+    },
+    {
+      "algorithm": "blake2b-256",
+      "mode": "whole",
+      "payload_bytes": 65536,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 72107.5,
+      "iqr_ns": 445.8999999999942,
+      "throughput_mib_s": 866.7614325832958
+    },
+    {
+      "algorithm": "blake2b-256",
+      "mode": "chunked",
+      "payload_bytes": 65536,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 72592.5,
+      "iqr_ns": 715.1999999999971,
+      "throughput_mib_s": 860.9704859317422
+    },
+    {
+      "algorithm": "blake2b-256",
+      "mode": "whole",
+      "payload_bytes": 1048576,
+      "digest_bytes": 32,
+      "repeats": 100,
+      "median_ns": 1129727.0,
+      "iqr_ns": 3676.0,
+      "throughput_mib_s": 885.1696029217678
+    },
+    {
+      "algorithm": "blake2b-256",
+      "mode": "chunked",
+      "payload_bytes": 1048576,
+      "digest_bytes": 32,
+      "repeats": 100,
+      "median_ns": 1154708.0,
+      "iqr_ns": 11963.0,
+      "throughput_mib_s": 866.0198076050395
+    },
+    {
+      "algorithm": "blake2s-256",
+      "mode": "whole",
+      "payload_bytes": 64,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 429.2,
+      "iqr_ns": 8.0,
+      "throughput_mib_s": 142.20679461789376
+    },
+    {
+      "algorithm": "blake2s-256",
+      "mode": "chunked",
+      "payload_bytes": 64,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 439.2,
+      "iqr_ns": 3.6000000000000227,
+      "throughput_mib_s": 138.96893499544626
+    },
+    {
+      "algorithm": "blake2s-256",
+      "mode": "whole",
+      "payload_bytes": 1024,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 2059.1,
+      "iqr_ns": 3.099999999999909,
+      "throughput_mib_s": 474.26666990432716
+    },
+    {
+      "algorithm": "blake2s-256",
+      "mode": "chunked",
+      "payload_bytes": 1024,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 2089.3,
+      "iqr_ns": 48.30000000000018,
+      "throughput_mib_s": 467.41133393959694
+    },
+    {
+      "algorithm": "blake2s-256",
+      "mode": "whole",
+      "payload_bytes": 65536,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 110638.6,
+      "iqr_ns": 287.1999999999971,
+      "throughput_mib_s": 564.9023035360173
+    },
+    {
+      "algorithm": "blake2s-256",
+      "mode": "chunked",
+      "payload_bytes": 65536,
+      "digest_bytes": 32,
+      "repeats": 1000,
+      "median_ns": 112189.0,
+      "iqr_ns": 786.4000000000087,
+      "throughput_mib_s": 557.0956154346683
+    },
+    {
+      "algorithm": "blake2s-256",
+      "mode": "whole",
+      "payload_bytes": 1048576,
+      "digest_bytes": 32,
+      "repeats": 100,
+      "median_ns": 1792226.0,
+      "iqr_ns": 39134.0,
+      "throughput_mib_s": 557.9653458882975
+    },
+    {
+      "algorithm": "blake2s-256",
+      "mode": "chunked",
+      "payload_bytes": 1048576,
+      "digest_bytes": 32,
+      "repeats": 100,
+      "median_ns": 1785230.0,
+      "iqr_ns": 14780.0,
+      "throughput_mib_s": 560.1519131988596
+    },
+    {
+      "algorithm": "md5",
+      "mode": "whole",
+      "payload_bytes": 64,
+      "digest_bytes": 16,
+      "repeats": 1000,
+      "median_ns": 655.4,
+      "iqr_ns": 5.0,
+      "throughput_mib_s": 93.1265734665853
+    },
+    {
+      "algorithm": "md5",
+      "mode": "chunked",
+      "payload_bytes": 64,
+      "digest_bytes": 16,
+      "repeats": 1000,
+      "median_ns": 675.7,
+      "iqr_ns": 1.099999999999909,
+      "throughput_mib_s": 90.32877941394109
+    },
+    {
+      "algorithm": "md5",
+      "mode": "whole",
+      "payload_bytes": 1024,
+      "digest_bytes": 16,
+      "repeats": 1000,
+      "median_ns": 1678.1,
+      "iqr_ns": 0.6000000000001364,
+      "throughput_mib_s": 581.9453548656219
+    },
+    {
+      "algorithm": "md5",
+      "mode": "chunked",
+      "payload_bytes": 1024,
+      "digest_bytes": 16,
+      "repeats": 1000,
+      "median_ns": 1704.0,
+      "iqr_ns": 9.699999999999818,
+      "throughput_mib_s": 573.100058685446
+    },
+    {
+      "algorithm": "md5",
+      "mode": "whole",
+      "payload_bytes": 65536,
+      "digest_bytes": 16,
+      "repeats": 1000,
+      "median_ns": 71406.2,
+      "iqr_ns": 173.40000000000873,
+      "throughput_mib_s": 875.2741358593512
+    },
+    {
+      "algorithm": "md5",
+      "mode": "chunked",
+      "payload_bytes": 65536,
+      "digest_bytes": 16,
+      "repeats": 1000,
+      "median_ns": 73051.8,
+      "iqr_ns": 1245.0,
+      "throughput_mib_s": 855.5572894849955
+    },
+    {
+      "algorithm": "md5",
+      "mode": "whole",
+      "payload_bytes": 1048576,
+      "digest_bytes": 16,
+      "repeats": 100,
+      "median_ns": 1124693.0,
+      "iqr_ns": 4540.0,
+      "throughput_mib_s": 889.131523002277
+    },
+    {
+      "algorithm": "md5",
+      "mode": "chunked",
+      "payload_bytes": 1048576,
+      "digest_bytes": 16,
+      "repeats": 100,
+      "median_ns": 1139770.0,
+      "iqr_ns": 2635.0,
+      "throughput_mib_s": 877.369995700887
+    },
+    {
+      "algorithm": "sha1",
+      "mode": "whole",
+      "payload_bytes": 64,
+      "digest_bytes": 20,
+      "repeats": 1000,
+      "median_ns": 598.3,
+      "iqr_ns": 4.399999999999977,
+      "throughput_mib_s": 102.0143009359853
+    },
+    {
+      "algorithm": "sha1",
+      "mode": "chunked",
+      "payload_bytes": 64,
+      "digest_bytes": 20,
+      "repeats": 1000,
+      "median_ns": 620.9,
+      "iqr_ns": 5.899999999999977,
+      "throughput_mib_s": 98.30110525044292
+    },
+    {
+      "algorithm": "sha1",
+      "mode": "whole",
+      "payload_bytes": 1024,
+      "digest_bytes": 20,
+      "repeats": 1000,
+      "median_ns": 990.7,
+      "iqr_ns": 5.399999999999977,
+      "throughput_mib_s": 985.7297870192792
+    },
+    {
+      "algorithm": "sha1",
+      "mode": "chunked",
+      "payload_bytes": 1024,
+      "digest_bytes": 20,
+      "repeats": 1000,
+      "median_ns": 1005.0,
+      "iqr_ns": 4.899999999999977,
+      "throughput_mib_s": 971.7039800995025
+    },
+    {
+      "algorithm": "sha1",
+      "mode": "whole",
+      "payload_bytes": 65536,
+      "digest_bytes": 20,
+      "repeats": 1000,
+      "median_ns": 28527.9,
+      "iqr_ns": 82.59999999999854,
+      "throughput_mib_s": 2190.837741298869
+    },
+    {
+      "algorithm": "sha1",
+      "mode": "chunked",
+      "payload_bytes": 65536,
+      "digest_bytes": 20,
+      "repeats": 1000,
+      "median_ns": 28722.8,
+      "iqr_ns": 290.5,
+      "throughput_mib_s": 2175.9717019232107
+    },
+    {
+      "algorithm": "sha1",
+      "mode": "whole",
+      "payload_bytes": 1048576,
+      "digest_bytes": 20,
+      "repeats": 100,
+      "median_ns": 434768.0,
+      "iqr_ns": 3085.0,
+      "throughput_mib_s": 2300.077282596695
+    },
+    {
+      "algorithm": "sha1",
+      "mode": "chunked",
+      "payload_bytes": 1048576,
+      "digest_bytes": 20,
+      "repeats": 100,
+      "median_ns": 441305.0,
+      "iqr_ns": 1503.0,
+      "throughput_mib_s": 2266.006503438665
+    }
+  ],
+  "avalanche": [
+    {
+      "algorithm": "sha256",
+      "input_bytes": 1024,
+      "trials": 100,
+      "digest_bits": 256,
+      "min_flipped_bits": 110,
+      "max_flipped_bits": 148,
+      "mean_flipped_bits": 128.2,
+      "mean_fraction": 0.50078125
+    },
+    {
+      "algorithm": "sha512",
+      "input_bytes": 1024,
+      "trials": 100,
+      "digest_bits": 512,
+      "min_flipped_bits": 231,
+      "max_flipped_bits": 282,
+      "mean_flipped_bits": 256.03,
+      "mean_fraction": 0.50005859375
+    },
+    {
+      "algorithm": "sha3-256",
+      "input_bytes": 1024,
+      "trials": 100,
+      "digest_bits": 256,
+      "min_flipped_bits": 109,
+      "max_flipped_bits": 149,
+      "mean_flipped_bits": 128.75,
+      "mean_fraction": 0.5029296875
+    },
+    {
+      "algorithm": "blake2b-256",
+      "input_bytes": 1024,
+      "trials": 100,
+      "digest_bits": 256,
+      "min_flipped_bits": 105,
+      "max_flipped_bits": 144,
+      "mean_flipped_bits": 127.19,
+      "mean_fraction": 0.4968359375
+    },
+    {
+      "algorithm": "blake2s-256",
+      "input_bytes": 1024,
+      "trials": 100,
+      "digest_bits": 256,
+      "min_flipped_bits": 111,
+      "max_flipped_bits": 147,
+      "mean_flipped_bits": 127.74,
+      "mean_fraction": 0.498984375
+    },
+    {
+      "algorithm": "md5",
+      "input_bytes": 1024,
+      "trials": 100,
+      "digest_bits": 128,
+      "min_flipped_bits": 53,
+      "max_flipped_bits": 84,
+      "mean_flipped_bits": 64.39,
+      "mean_fraction": 0.503046875
+    },
+    {
+      "algorithm": "sha1",
+      "input_bytes": 1024,
+      "trials": 100,
+      "digest_bits": 160,
+      "min_flipped_bits": 62,
+      "max_flipped_bits": 100,
+      "mean_flipped_bits": 79.6,
+      "mean_fraction": 0.49749999999999994
+    }
+  ],
+  "checks": [
+    {
+      "algorithm": "sha256",
+      "name": "known-abc",
+      "passed": true
+    },
+    {
+      "algorithm": "sha256",
+      "name": "known-empty",
+      "passed": true
+    },
+    {
+      "algorithm": "sha256",
+      "name": "unicode-utf8",
+      "passed": true
+    },
+    {
+      "algorithm": "sha256",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "algorithm": "sha256",
+      "name": "digest-length",
+      "passed": true
+    },
+    {
+      "algorithm": "sha256",
+      "name": "stream-equivalence",
+      "passed": true
+    },
+    {
+      "algorithm": "sha512",
+      "name": "known-abc",
+      "passed": true
+    },
+    {
+      "algorithm": "sha512",
+      "name": "known-empty",
+      "passed": true
+    },
+    {
+      "algorithm": "sha512",
+      "name": "unicode-utf8",
+      "passed": true
+    },
+    {
+      "algorithm": "sha512",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "algorithm": "sha512",
+      "name": "digest-length",
+      "passed": true
+    },
+    {
+      "algorithm": "sha512",
+      "name": "stream-equivalence",
+      "passed": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "name": "known-abc",
+      "passed": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "name": "known-empty",
+      "passed": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "name": "unicode-utf8",
+      "passed": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "name": "digest-length",
+      "passed": true
+    },
+    {
+      "algorithm": "sha3-256",
+      "name": "stream-equivalence",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2b-256",
+      "name": "known-abc",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2b-256",
+      "name": "known-empty",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2b-256",
+      "name": "unicode-utf8",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2b-256",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2b-256",
+      "name": "digest-length",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2b-256",
+      "name": "stream-equivalence",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2s-256",
+      "name": "known-abc",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2s-256",
+      "name": "known-empty",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2s-256",
+      "name": "unicode-utf8",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2s-256",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2s-256",
+      "name": "digest-length",
+      "passed": true
+    },
+    {
+      "algorithm": "blake2s-256",
+      "name": "stream-equivalence",
+      "passed": true
+    },
+    {
+      "algorithm": "md5",
+      "name": "known-abc",
+      "passed": true
+    },
+    {
+      "algorithm": "md5",
+      "name": "known-empty",
+      "passed": true
+    },
+    {
+      "algorithm": "md5",
+      "name": "unicode-utf8",
+      "passed": true
+    },
+    {
+      "algorithm": "md5",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "algorithm": "md5",
+      "name": "digest-length",
+      "passed": true
+    },
+    {
+      "algorithm": "md5",
+      "name": "stream-equivalence",
+      "passed": true
+    },
+    {
+      "algorithm": "sha1",
+      "name": "known-abc",
+      "passed": true
+    },
+    {
+      "algorithm": "sha1",
+      "name": "known-empty",
+      "passed": true
+    },
+    {
+      "algorithm": "sha1",
+      "name": "unicode-utf8",
+      "passed": true
+    },
+    {
+      "algorithm": "sha1",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "algorithm": "sha1",
+      "name": "digest-length",
+      "passed": true
+    },
+    {
+      "algorithm": "sha1",
+      "name": "stream-equivalence",
+      "passed": true
+    }
+  ]
+}
