@@ -14,13 +14,14 @@ def open_database(path: Path):
     """Create/use the connection in one thread; always close it afterwards."""
     if sqlite3.sqlite_version_info < MIN_SQLITE_VERSION:
         raise sqlite3.DatabaseError("SQLite 3.24.0 or newer required")
-    connection = sqlite3.connect(path, timeout=5.0, autocommit=True)
+    connection = sqlite3.connect(path, timeout=5.0)
+    connection.isolation_level = None  
+    
     connection.row_factory = sqlite3.Row
     try:
         connection.execute("PRAGMA foreign_keys = ON")
-        flag = connection.execute("PRAGMA foreign_keys").fetchone()
-        if flag is None or flag[0] != 1:
-            raise sqlite3.DatabaseError("foreign key enforcement required")
+        if connection.execute("PRAGMA foreign_keys").fetchone()[0] != 1:
+            raise sqlite3.DatabaseError("Foreign keys safety check failed")
         yield connection
     finally:
         connection.close()

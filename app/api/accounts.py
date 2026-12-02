@@ -1,44 +1,58 @@
-"""Student task: register these four functions on the SAME existing app."""
-from typing import Annotated
-import sqlite3
+from fastapi import APIRouter, Depends, HTTPException, status, Path as FastPath
+from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Response
-
-from app.api.account_validation import SensitiveRoute
-from app.db.connection import DB_PATH
+from app.schemas.user_account import UserCreate, UserPublic, LoginRequest
 from app.repositories.user_repository import (
-    UserConflict, UserNotFound, UserReferenced, UserRepository,
+    UserRepository, UserAlreadyExists, UserNotFound, UserReferenced
 )
-from app.schemas.user_account import LoginRequest, UserCreate, UserPublic
+from app.api.account_validation import SensitiveRoute
 
-router = APIRouter(tags=["accounts"], route_class=SensitiveRoute)
+router = APIRouter(prefix="/api/v1", route_class=SensitiveRoute)
 
+DB_FILE = Path("var/digital-dean.sqlite3")
 
 def get_user_repository() -> UserRepository:
-    return UserRepository(DB_PATH)
+    return UserRepository(DB_FILE)
 
+@router.post("/users", response_model=UserPublic, status_code=status.HTTP_201_CREATED)
+def register_user(user: UserCreate, repo: UserRepository = Depends(get_user_repository)):
+    try:
+        return repo.register_user(user)
+    except UserAlreadyExists:
+        raise HTTPException(status_code=409, detail="user already exists")
+    except Exception:
+        raise HTTPException(status_code=500, detail="database unavailable")
 
-Repository = Annotated[UserRepository, Depends(get_user_repository)]
-UserId = Annotated[int, Path(gt=0, le=9_223_372_036_854_775_807)]
+@router.delete("/users/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_user(
+    user_id: int = FastPath(..., gt=0, lt=9223372036854775808),
+    repo: UserRepository = Depends(get_user_repository)
+):
+    try:
+        repo.delete_user(user_id)
+    except UserNotFound:
+        raise HTTPException(status_code=404, detail="user not found")
+    except UserReferenced:
+        raise HTTPException(status_code=409, detail="user has grade references")
+    except Exception:
+        raise HTTPException(status_code=500, detail="database unavailable")
 
+@router.patch("/users/{user_id}/block", response_model=UserPublic)
+def block_user(
+    user_id: int = FastPath(..., gt=0, lt=9223372036854775808),
+    repo: UserRepository = Depends(get_user_repository)
+):
+    try:
+        return repo.block_user(user_id)
+    except UserNotFound:
+        raise HTTPException(status_code=404, detail="user not found")
+    except Exception:
+        raise HTTPException(status_code=500, detail="database unavailable")
 
-# TODO: add decorators with the agreed paths, status codes and response models.
-# TODO: UserConflict -> safe 409, UserNotFound -> safe 404,
-# UserReferenced -> safe 409, sqlite3.Error -> safe 500.
-# Never include exception text, SQL, path, request body, hash or salt in errors.
-# Route validation redaction is already provided by SensitiveRoute.
-
-def register_user(data: UserCreate, repository: Repository) -> UserPublic:
-    raise NotImplementedError("TODO: POST /api/v1/users -> 201")
-
-
-def delete_user(user_id: UserId, repository: Repository) -> Response:
-    raise NotImplementedError("TODO: DELETE /api/v1/users/{user_id} -> empty 204")
-
-
-def block_user(user_id: UserId, repository: Repository) -> UserPublic:
-    raise NotImplementedError("TODO: PATCH /api/v1/users/{user_id}/block -> 200")
-
-
-def login(data: LoginRequest, repository: Repository) -> bool:
-    raise NotImplementedError("TODO: POST /api/v1/auth/login -> JSON boolean")
+@router.post("/auth/login")
+def login(credentials: LoginRequest, repo: UserRepository = Depends(get_user_repository)):
+    try:
+        raw_password = credentials.password.get_secret_value() if hasattr(credentials.password, "get_secret_value") else credentials.password
+        return repo.login(credentials.login, raw_password)
+    except Exception:
+        raise HTTPException(status_code=500, detail="database unavailable")
