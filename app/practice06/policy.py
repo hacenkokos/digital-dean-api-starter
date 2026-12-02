@@ -1,49 +1,26 @@
-"""The agreed FUNCTION-level matrix. Object checks belong in the service too."""
-from enum import StrEnum
-from .models import Role
-
-
-class Action(StrEnum):
-    USER_READ = "user.read"
-    USER_CREATE = "user.create"
-    USER_STATUS = "user.status"
-    COURSE_READ = "course.read"
-    COURSE_WRITE = "course.write"
-    TEACHER_ASSIGN = "teacher.assign"
-    STUDENT_ENROLL = "student.enroll"
-    STUDENT_WITHDRAW = "student.withdraw"
-    GRADE_READ = "grade.read"
-    GRADE_WRITE = "grade.write"
-    OWN_GRADES = "grade.own"
-
+from .models import Role, Action
 
 ROLE_ACTIONS = {
-    Role.ADMIN: frozenset({Action.USER_READ, Action.USER_CREATE, Action.USER_STATUS}),
-    Role.MANAGER: frozenset({Action.COURSE_READ, Action.COURSE_WRITE,
-        Action.TEACHER_ASSIGN, Action.STUDENT_ENROLL, Action.STUDENT_WITHDRAW,
-        Action.GRADE_READ}),
-    Role.TEACHER: frozenset({Action.COURSE_READ, Action.STUDENT_ENROLL,
-        Action.GRADE_READ, Action.GRADE_WRITE}),
-    Role.STUDENT: frozenset({Action.COURSE_READ, Action.OWN_GRADES}),
+    Role.ADMIN: {
+        Action.USER_LIST, Action.USER_READ, Action.USER_CREATE, 
+        Action.USER_STATUS, Action.USER_BLOCK
+    },
+    Role.MANAGER: {
+        Action.COURSE_CREATE, Action.COURSE_READ, Action.COURSE_UPDATE, Action.COURSE_DELETE,
+        Action.ASSIGN_TEACHER, Action.UNASSIGN_TEACHER, 
+        Action.ENROLL_STUDENT, Action.WITHDRAW_STUDENT,
+        Action.GRADE_READ
+    },
+    Role.TEACHER: {
+        Action.COURSE_READ, Action.ENROLL_STUDENT, 
+        Action.GRADE_READ, Action.GRADE_WRITE, Action.GRADE_UPDATE
+    },
+    Role.STUDENT: {
+        Action.COURSE_READ, Action.GRADE_READ
+    }
 }
 
-
-class AuthenticationRequired(Exception):
-    pass
-
-
-class Forbidden(Exception):
-    pass
-
-
-class NotFound(Exception):
-    pass
-
-
-class Conflict(Exception):
-    pass
-
-
-def role_allows(role: Role, action: Action) -> bool:
-    """Exact allowlist; admin is NOT a superuser; unknown -> False."""
-    raise NotImplementedError("TODO: deny-by-default role predicate")
+def role_allows(role: str, action: str) -> bool:
+    if role not in ROLE_ACTIONS:
+        return False
+    return action in ROLE_ACTIONS[role]

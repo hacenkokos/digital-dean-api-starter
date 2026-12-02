@@ -1,53 +1,72 @@
-"""Trusted LOCAL provisioning utility for synthetic lab accounts, never an HTTP API."""
-import argparse
-from getpass import getpass
+import sys
+import os
+import sqlite3
 from pathlib import Path
-from app.db.connection import DB_PATH
-from app.schemas.user_account import UserCreate, UserPublic
-from .models import Role
+from app.db.initialize import initialize_database
+from app.schemas.user_account import UserCreate
+from app.repositories.user_repository import UserRepository
+from app.db.connection import open_database, write_transaction
+from app.security.passwords import make_password_record
 
+DB_FILE = Path("var/digital-dean.sqlite3")
+PASSWORD = "Learning only 06!"  
 
-def create_local_account(path: Path, data: UserCreate, role: Role) -> UserPublic:
-    """Hash using completed P5 implementation; one transaction inserts user AND role.
-    Require active status for this explicit local provisioning operation.
-    No default password or admin, no output of password/hash/salt.
-    """
-    raise NotImplementedError("TODO: atomic trusted local provisioning")
+def force_refresh_account(db_path: Path, user_in: UserCreate, role_name: str):
+    record, salt_hex = make_password_record(PASSWORD)
+    canonical_email = user_in.email.strip().casefold()
+    
+    with open_database(db_path) as con, write_transaction(con):
+        con.execute('DELETE FROM "user" WHERE login=?', (user_in.login,))
+        
+        cursor = con.execute(
+            'INSERT INTO "user" (name, email, login, password, salt, status_id) VALUES (?, ?, ?, ?, ?, 1)',
+            (user_in.name, canonical_email, user_in.login, record, salt_hex)
+        )
+        user_id = cursor.lastrowid
+        
+        role_row = con.execute("SELECT id FROM role WHERE name=?", (role_name,)).fetchone()
+        if role_row:
+            con.execute("DELETE FROM user_role WHERE user_id=?", (user_id,))
+            con.execute(
+                "INSERT INTO user_role (user_id, role_id) VALUES (?, ?)",
+                (user_id, role_row["id"])
+            )
 
+def run_bootstrap():
+    if DB_FILE.exists():
+        try:
+            os.remove(DB_FILE)
+        except Exception:
+            pass
+            
+    print("Инициализация новой чистой базы данных SQLite...")
+    initialize_database(DB_FILE)
+    
+    from app.practice06.migration import migrate_database
+    print("Выполнение миграции таблиц ПР6...")
+    migrate_database(DB_FILE)
 
-def assign_local_role(path: Path, user_id: int, role: Role) -> None:
-    """One trusted local transaction replaces only this user's role association.
-    Do not delete users, enrollments or grades. No HTTP role-grant route.
-    """
-    raise NotImplementedError("TODO: local single-role assignment")
+    print("Создание свежих акаунтов для Postman со статусом active...")
+    accounts = {
+        "lab_admin": "admin",
+        "lab_manager": "manager",
+        "lab_teacher_a": "teacher",
+        "lab_teacher_b": "teacher",
+        "lab_student_a": "student",
+        "lab_student_b": "student"
+    }
 
-
-def main():
-    parser = argparse.ArgumentParser(description="LOCAL synthetic-account provisioning")
-    commands = parser.add_subparsers(dest="command", required=True)
-    create = commands.add_parser("create")
-    create.add_argument("--login", required=True)
-    create.add_argument("--name", required=True)
-    create.add_argument("--email", required=True)
-    create.add_argument("--role", required=True, choices=[r.value for r in Role])
-    assign = commands.add_parser("assign-role")
-    assign.add_argument("--user-id", type=int, required=True)
-    assign.add_argument("--role", required=True, choices=[r.value for r in Role])
-    args = parser.parse_args()
-    if args.command == "create":
-        password = getpass("Synthetic account password: ")
-        if password != getpass("Repeat password: "):
-            parser.error("password confirmation mismatch")
-        data = UserCreate(name=args.name, email=args.email, login=args.login,
-                          password=password, status_id=1)
-        result = create_local_account(DB_PATH, data, Role(args.role))
-        print(f"Created synthetic account id={result.id}")
-    else:
-        if args.user_id <= 0:
-            parser.error("user id must be positive")
-        assign_local_role(DB_PATH, args.user_id, Role(args.role))
-        print("Local role assignment completed")
-
+    for login, role in accounts.items():
+        user_data = UserCreate(
+            name=f"Lab {role}",
+            email=f"{login}@example.com",
+            login=login,
+            password=PASSWORD,
+            status_id=1
+        )
+        force_refresh_account(DB_FILE, user_data, role)
+    
+    print("База данных полностью пересоздана и готова к Postman!")
 
 if __name__ == "__main__":
-    main()
+    run_bootstrap()

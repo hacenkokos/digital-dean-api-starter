@@ -1,12 +1,9 @@
-"""Explicit public fields and strict write inputs; no client role/author fields."""
-from dataclasses import dataclass
-from enum import StrEnum
-from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+from enum import Enum
+from pydantic import BaseModel, ConfigDict
 
-Id = Annotated[StrictInt, Field(gt=0, le=9_223_372_036_854_775_807)]
-GradeValue = Annotated[StrictInt, Field(ge=0, le=100)]
-
+class StrEnum(str, Enum):
+    def __str__(self) -> str:
+        return str(self.value)
 
 class Role(StrEnum):
     ADMIN = "admin"
@@ -14,65 +11,48 @@ class Role(StrEnum):
     TEACHER = "teacher"
     STUDENT = "student"
 
+class Action(StrEnum):
+    USER_LIST = "user:list"
+    USER_READ = "user:read"
+    USER_CREATE = "user:create"
+    USER_STATUS = "user:status"
+    USER_BLOCK = "user:block"
+    
+    COURSE_CREATE = "course:create"
+    COURSE_READ = "course:read"
+    COURSE_UPDATE = "course:update"
+    COURSE_DELETE = "course:delete"
+    
+    ASSIGN_TEACHER = "course:assign_teacher"
+    UNASSIGN_TEACHER = "course:unassign_teacher"
+    ENROLL_STUDENT = "course:enroll_student"
+    WITHDRAW_STUDENT = "course:withdraw_student"
+    
+    GRADE_READ = "grade:read"
+    GRADE_WRITE = "grade:write"
+    GRADE_UPDATE = "grade:update"
 
-@dataclass(frozen=True)
-class Principal:
+class Principal(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
     id: int
-    role: Role
-
-
-class Message(BaseModel):
-    model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
-
-
-class TokenResponse(Message):
-    access_token: str
-    token_type: Literal["bearer"] = "bearer"
-    expires_in: Literal[900] = 900
-
-
-class Me(Message):
-    id: Id
     login: str
-    role: Role
-    status_id: Literal[1] = 1
+    role: str
+    status_id: int
 
+class Course(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    id: int
+    name: str
 
-class StatusChange(Message):
-    status_id: Annotated[StrictInt, Field(ge=0, le=2)]
+class Grade(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    student_id: int
+    teacher_id: int
+    course_id: int
+    grade: int
 
-
-class CourseInput(Message):
-    name: Annotated[str, Field(min_length=1, max_length=120)]
-
-    @field_validator("name")
-    @classmethod
-    def clean_name(cls, value):
-        value = value.strip()
-        if not value or "\x00" in value:
-            raise ValueError("invalid course name")
-        return value
-
-
-class CoursePublic(CourseInput):
-    id: Id
-
-
-class GradeCreate(Message):
-    student_id: Id
-    grade: GradeValue
-
-
-class GradeChange(Message):
-    grade: GradeValue
-
-
-class GradePublic(GradeCreate):
-    teacher_id: Id
-    course_id: Id
-
-
-class EnrollmentPublic(Message):
-    course_id: Id
-    user_id: Id
-    role: Literal["teacher", "student"]
+class TokenResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    access_token: str
+    token_type: str = "bearer"
+    expires_in: int = 900

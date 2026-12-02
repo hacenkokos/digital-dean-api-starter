@@ -1,31 +1,28 @@
-"""Fixed local JWT profile; never provide a default signing secret."""
-from dataclasses import dataclass, field
-from functools import lru_cache
 import os
-import re
+from functools import lru_cache
+from pydantic import BaseModel, ConfigDict
 
-ISSUER = "digital-dean-api"
-AUDIENCE = "digital-dean-api:access"
-LIFETIME_SECONDS = 900
-MAX_TOKEN_CHARS = 4096
+class SecuritySettings(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    key: bytes
+    issuer: str = "digital-dean-api"
+    audience: str = "digital-dean-api:access"
 
-
-@dataclass(frozen=True)
-class SecuritySettings:
-    key: bytes = field(repr=False)
-    issuer: str = ISSUER
-    audience: str = AUDIENCE
-
-    def __post_init__(self):
-        if type(self.key) is not bytes or not 32 <= len(self.key) <= 128:
-            raise ValueError("JWT key must contain 32..128 bytes")
-        if self.issuer != ISSUER or self.audience != AUDIENCE:
-            raise ValueError("unsupported local JWT profile")
-
+    def __init__(self, key: bytes, **kwargs):
+        super().__init__(key=key, **kwargs)
 
 @lru_cache(maxsize=1)
 def get_settings() -> SecuritySettings:
-    value = os.environ.get("DEAN_JWT_SECRET_HEX", "")
-    if not re.fullmatch(r"(?:[0-9a-f]{2}){32,128}", value):
-        raise ValueError("set DEAN_JWT_SECRET_HEX to a locally generated random key")
-    return SecuritySettings(bytes.fromhex(value))
+    secret_hex = os.getenv("DEAN_JWT_SECRET_HEX")
+    if not secret_hex:
+        raise ValueError("DEAN_JWT_SECRET_HEX variable is missing")
+    if len(secret_hex) < 64 or len(secret_hex) % 2 != 0:
+        raise ValueError("Invalid secret hex length")
+    try:
+        key_bytes = bytes.fromhex(secret_hex)
+    except ValueError:
+        raise ValueError("Secret is not a valid hex string")
+    return SecuritySettings(key=key_bytes)
+
+def get_security_settings() -> SecuritySettings:
+    return get_settings()
